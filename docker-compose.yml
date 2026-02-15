@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: edis-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+    environment:
+      - APP_ENV=dev
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: edis-frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend
+    restart: unless-stopped

@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
+torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+accelerate
+pydantic-settings
+
+# llama-cpp-python is great for CPU inference but might require compilation tools. 
+# We'll use transformers for now or ctransformers if needed.
